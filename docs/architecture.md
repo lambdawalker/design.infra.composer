@@ -4,7 +4,7 @@
 
 Build a composition system in which independently maintained repositories declare backend features. An application repository connects them without feature repositories importing one another.
 
-This document records the initial discussion. **Agreed** means explicitly requested or accepted in that discussion. **Recommended** captures additional proposals to carry into design. **Open** means not decided. All Python examples here are pseudocode. An initial local composition/simulation milestone is implemented in [infra.composer.example](https://github.com/lambdawalker/infra.composer.example); it does not yet implement the configuration or cloud adapters in this design.
+This document records the initial discussion. **Agreed** means explicitly requested or accepted in that discussion. **Recommended** captures additional proposals to carry into design. **Open** means not decided. All Python examples here are pseudocode. The [Go implementation contract](implementation-contract.md) identifies the reference implementation and its verification evidence.
 
 Pulumi is the initial infrastructure execution model discussed. Python was selected for the initial local prototype. A subsequent [Go reference](https://github.com/lambdawalker/go.infra.composer) implements core composition, a native Pulumi adapter and the [teardown/nuke lifecycle](teardown-and-nuke.md). This does not imply that every hosted configuration/control-plane proposal below is implemented. Final distribution policy remains open.
 

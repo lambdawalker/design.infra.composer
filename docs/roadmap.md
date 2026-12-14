@@ -157,7 +157,7 @@ The [artifact configuration-panel catalog](examples/configuration-panel-catalog.
 
 | Decision | Current direction / constraint |
 |---|---|
-| Implementation language and packaging | Python prototype and Go reference available; long-term distribution/versioning policy remains open |
+| Implementation language and packaging | Go supplies the reference implementation. Long-term distribution policy remains open. |
 | Stack boundaries | One graph where practical; split by lifecycle/ownership when justified |
 | Contract distribution | Neutral shared package/schema; choose schema/type tooling |
 | Graph API | Explicit resource/input edges with source provenance; exact API open |
@@ -187,3 +187,20 @@ The [artifact configuration-panel catalog](examples/configuration-panel-catalog.
 The current deliverable is documentation. It does not deploy infrastructure, create credentials, schedule update deadlines, publish client applications, or implement the illustrated SDK.
 
 Future implementation should keep a short decision log, schema/protocol examples, developer onboarding, and operator runbooks alongside these documents. Update the design when a decision changes rather than treating conversation examples as permanent contracts.
+
+## Deployment recovery acceptance cases
+
+| Scenario | Expected report and retry behavior |
+|---|---|
+| Bootstrap creates the state bucket, then the feature preview fails | Record the bucket identity, successful bootstrap, failed preview, and that feature apply never started. On retry, verify the receipt against the account, region, and backend before reusing the bucket. A mismatched receipt stops reuse. |
+| Apply succeeds, then the operator stops readiness verification | Show **Deployment complete with inconclusive checks**. Identify the endpoint or other check, its expected result, why it ended, and any dependent step skipped, such as discovery publication. A verification retry must not repeat a successful apply solely to obtain evidence. |
+
+These are acceptance criteria for deployment hosts. The local library tests listed in the implementation contract cover only their stated boundaries.
+
+## Security responsibilities and release scope
+
+The deployment host controls vault access and supplies credentials only to the provider operation that needs them. The reporting adapter projects allowlisted metadata and omits credentials, decrypted configuration, and raw provider payloads. The host classifies teardown and destructive plans for explicit confirmation, and the approval policy enforces that choice. Test these boundaries with synthetic secrets and a cancelled destructive prompt.
+
+Grant rechecks on job resume belong to a future job runner, coordinated rotation to credential owners and consumers, and independently protected audit storage to the deployment operator. Before adopting those guarantees, identify an implementation and exercise revocation during pause, partial rotation, and loss of audit storage respectively.
+
+Feature package versions, capability contract majors, public API versions, and client builds have independent compatibility rules. For future release routing, an incompatible explicitly pinned release should produce an actionable error. Defer the advertisement schema and release channels until a client upgrade scenario defines how existing clients without advertisements will continue to discover environments.

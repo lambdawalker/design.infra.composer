@@ -2,6 +2,26 @@
 
 Every deployment supplies nonsecret application, environment, domain and deployment identifiers. Features supply a stable feature identifier and each resource's logical component name. Environment-scoped resources use their selected environment; shared admin/index and state resources use `shared`, never an arbitrary environment that happens to deploy them first.
 
+## Required Pulumi component hierarchy
+
+Every Composer project must register one stable top-level Pulumi component
+per feature instance and one per application, including demo and test hosts.
+The application and the features it consumes are siblings in the environment
+stack. The shared index owns a separate top-level component in its own stack.
+This requirement also applies to custom index programs.
+
+Each managed resource must descend from its owning component through explicit
+parent links. Subcomponents may group related resources. A feature resource
+created by host code still belongs to the feature. Use dependencies and
+outputs for references across groups. Tags and presentation hints cannot
+replace these parent links. Pulumi's internal stack and provider registrations
+are outside the ownership hierarchy.
+
+Verify the parent chains in preview and deployed inventory. The artifact tree
+and topology must preserve the same ownership boundaries. When moving existing
+resources, retain prior identities with aliases, keep protection settings and
+inspect the preview for unintended replacements before applying.
+
 ## Canonical tags
 
 | Key | Example | Owner |

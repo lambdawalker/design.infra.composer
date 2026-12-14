@@ -9,6 +9,7 @@ Every deployment supplies nonsecret application, environment, domain and deploym
 | ic:application | attestra | Application |
 | ic:environment | dev or shared | Application |
 | ic:domain | attestrabond.com | Application |
+| ic:owner | go.apexfission.aws.auth | Creating repository declared by the host or feature |
 | ic:feature | authentication or email-verification | Feature scope |
 | ic:component | email-signup | Resource declaration |
 | ic:deployment | attestra-dev | Deployment |
@@ -20,14 +21,7 @@ Canonical keys cannot be overridden by a feature or by unrelated provider defaul
 
 ## Descriptions and physical names
 
-For an allowlisted mutable description or comment, set the complete value to `<domain> <UPPERCASE environment> | <owner>`. Owner is the creating repository identifier supplied by the host or feature. If omitted, use the feature identifier. An owner override changes the description independently of the canonical feature tag.
-
-```text
-index.attestrabond.com SHARED | go.attestra.aws
-dev.api.attestrabond.com DEV | go.apexfission.aws.auth
-```
-
-Rendering replaces an earlier generated description and omits free-form purpose text. Reapplying the transformation yields the same value. Check the service length limit before registration. Leave immutable descriptions such as IAM managed-policy descriptions alone.
+Use the native description or comment for a concise explanation of the resource’s purpose. For example, a shared HTTP API can use `Exposes the shared environment directory over HTTPS.` Store the configured domain, environment and repository owner separately in the canonical tags. Preserve existing purpose text and unrelated tags. Replace a legacy ownership-only description when a reviewed declaration supplies the purpose. Respect service-specific length limits and immutable fields.
 
 The reference AWS adapter uses the following mutable-field allowlist. Limits count Unicode code points. A port adding a resource must verify the provider schema and update behavior before extending the list.
 
@@ -51,11 +45,15 @@ Tag support must be established for the specific AWS resource/provider schema, n
 
 HTTP API routes/integrations, Cognito clients, inline IAM policies, secret versions and individual Route 53 records need their own inventory rows and parent references. AWS supports SES identity tags via SESv2, but the current legacy Pulumi SES domain-identity/DKIM adapter does not expose tags. Record that provider limitation as inventory-only; do not replace a live identity merely to change adapters. IAM attachments, certificate-validation helpers and S3 bucket configuration resources also remain visible in inventory even if they cannot be tagged directly.
 
+Include `ic:domain`, `ic:environment` and `ic:owner` in every owned artifact’s report entry, including inventory-only children. Record whether each resource supports direct tags so declared ownership can be distinguished from tags observed in AWS. For the shared index, tag the HTTP API and its stage directly with environment `shared`; record each route and integration with its API parent. Keep `ic:feature` independent of the repository owner. When importing older reports that lack repository ownership, show it as unknown until an authoritative declaration supplies it.
+
 Export `resourceInventory` for every owned native resource with type, logical name, Pulumi URN, provider ID, ownership labels, tagging coverage, description field and parent identifier/URN where applicable. Keep identifier outputs deferred during preview. Never serialize constructor arguments, environment variables, secret values, policies or document contents into this inventory. Explicit external references, such as a reused account-wide GitHub OIDC provider or operator-selected KMS key, are not implicitly application-owned and must not be relabeled.
 
 Adapters must have mock coverage proving every registered native resource appears in inventory, supported resources receive canonical tags, and child resources retain parent references. Tagging exceptions must be reported rather than presented as successful AWS tags. Inventory helps discovery and maintenance; it is not permission to delete resources.
 
 ## Implementation and rollout
+
+The v0.1.0 baseline predates this convention. Its tag builder emits domain and environment and its description formatter encodes repository ownership. Adopting the revised standard requires an implementation update and a reviewed deployment for existing resources.
 
 The Go core implements `ownership.Metadata`. The optional Pulumi adapter implements `awslabels.Install`, `ForFeature`, `Ensure`, `Option` and inventory export. Resource-specific options apply the labels to every configured AWS provider, including cross-region providers. SDK argument schemas determine available tag inputs; an explicit allowlist determines mutable descriptions. Generic core/runtime code imports no Pulumi or AWS SDK.
 

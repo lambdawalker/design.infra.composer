@@ -48,6 +48,13 @@ Expose only safe identifiers and these settings. Never serialize raw state, prov
 
 ## Normalization, cache and hierarchy
 
+Preserve the [required component hierarchy](resource-ownership.md#required-pulumi-component-hierarchy)
+in the artifact tree and topology. Keep each feature and its host application
+as distinct sibling groups. Display the index group in its own stack.
+A dependency across ownership boundaries must never move a resource into
+the consuming group. Older inventories may lack parent information. Preserve
+the available evidence without inventing Pulumi components.
+
 1. Copy inputs. Drop empty keys and keep the first duplicate logical key. Sort by priority then key and sort warnings. Normalize unknown statuses to unknown. A timestamp is required for present, absent or recorded. Invalid evidence yields unknown/invalid_evidence. Unknown without a reason gets unchecked. Other reason codes are `check_failed`, `not_found`, `identity_changed` and `external_change`. A completed read-only refresh update for the exact physical ID records `present` with `external_change`.
 2. During merge, a scope mismatch returns the current inventory alone. For matching scopes, set cacheLoaded. Reuse an old observation only for the same logical key, provider and **nonempty identical physical ID** when the current observation is unchecked and undated. A dated failed check supersedes cached success. Retain cache-only artifacts, clear their old planned actions, then normalize again. Hosts with a complete authoritative inventory can exclude obsolete cache-only entries. Do not advance an observation's timestamp on load.
 3. Store snapshots privately using atomic replacement in a scope-specific location. For shared Go cache directories the filename is the lowercase SHA-256 of the compact JSON Scope encoding plus .json. Use the Scope field order above, omit empty strings, and match the reference JSON string escaping. Verify the decoded scope and version on read regardless of filename. Offline reports may read a selected cache without writing mock evidence into it.

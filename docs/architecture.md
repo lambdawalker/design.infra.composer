@@ -6,7 +6,7 @@ Build a composition system in which independently maintained repositories declar
 
 This document records the initial discussion. **Agreed** means explicitly requested or accepted in that discussion. **Recommended** captures additional proposals to carry into design. **Open** means not decided. All Python examples here are pseudocode. The [Go implementation contract](implementation-contract.md) identifies the reference implementation and its verification evidence.
 
-Pulumi is the initial infrastructure execution model discussed. Python was selected for the initial local prototype. A subsequent [Go reference](https://github.com/lambdawalker/go.infra.composer) implements core composition, a native Pulumi adapter and the [teardown/nuke lifecycle](teardown-and-nuke.md). This does not imply that every hosted configuration/control-plane proposal below is implemented. Final distribution policy remains open.
+The [Go implementation](https://github.com/lambdawalker/go.infra.composer) provides the composition library, native Pulumi adapter and [teardown coordinator](teardown-and-nuke.md). Hosted configuration and control-plane delivery are tracked in the [roadmap](roadmap.md).
 
 ## 2. Independent features and contracts — agreed
 
@@ -95,7 +95,7 @@ Connection methods must declare real independently managed binding resources whe
 
 Declaring resources in phases is not the same as deploying several times. A single acyclic graph can execute in one deployment.
 
-If two actual resources need each other's generated identifiers at creation, splitting Python methods does not solve it. Options include an independent intermediary (queue, event bus, or configuration store), a provider-supported identifier known beforehand, or an explicit staged creation/update plan.
+If two actual resources need each other's generated identifiers at creation, splitting declaration methods does not solve it. Options include an independent intermediary (queue, event bus, or configuration store), a provider-supported identifier known beforehand, or an explicit staged creation/update plan.
 
 Do not assume deferred references, `apply`, or extra `depends_on` edges eliminate a genuine cycle. Do not use previous deployment outputs as a hidden prerequisite for fresh installation.
 

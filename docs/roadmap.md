@@ -184,7 +184,7 @@ The [artifact configuration-panel catalog](examples/configuration-panel-catalog.
 
 ## 7. Scope boundaries
 
-The current deliverable is documentation. It does not deploy infrastructure, create credentials, schedule update deadlines, publish client applications, or implement the illustrated SDK.
+This repository publishes the design and conformance kit. The [implementation contract](implementation-contract.md) and [revision guide](../README.md#which-revision-to-use) identify the Go implementation and the behaviors verified for each revision.
 
 Future implementation should keep a short decision log, schema/protocol examples, developer onboarding, and operator runbooks alongside these documents. Update the design when a decision changes rather than treating conversation examples as permanent contracts.
 
@@ -195,7 +195,12 @@ Future implementation should keep a short decision log, schema/protocol examples
 | Bootstrap creates the state bucket, then the feature preview fails | Record the bucket identity, successful bootstrap, failed preview, and that feature apply never started. On retry, verify the receipt against the account, region, and backend before reusing the bucket. A mismatched receipt stops reuse. |
 | Apply succeeds, then the operator stops readiness verification | Show **Deployment complete with inconclusive checks**. Identify the endpoint or other check, its expected result, why it ended, and any dependent step skipped, such as discovery publication. A verification retry must not repeat a successful apply solely to obtain evidence. |
 
-These are acceptance criteria for deployment hosts. The local library tests listed in the implementation contract cover only their stated boundaries.
+The [wizard pinned by the test project](https://github.com/lambdawalker/go.apexfission.aws.test-feature/blob/87bd92833c52aec42201458e94e9b5ee02c046b5/tools/deploy/go.mod) exercises both cases locally.
+
+- [Bootstrap and failed preview](https://github.com/lambdawalker/go.infra.composer/blob/fe6bd1475bc465f93dd1a336009b08fafabdd1aa/deploycli/cmd/infra-deploy/flow_test.go) uses fake AWS and Pulumi commands. It checks the bucket in the report, the `preview_failed` issue, apply status `not-started` and a retry with one bucket creation. The bootstrap receipt identifies bucket, account and region. The full backend URI belongs to the deployment target.
+- [Shared-index recovery](https://github.com/lambdawalker/go.infra.composer/blob/fe6bd1475bc465f93dd1a336009b08fafabdd1aa/deploycli/cmd/infra-deploy/index_probe_test.go) uses an HTTP fixture and a fake Pulumi runner. The wizard retains the applied timestamp and outputs, records interrupted verification as `inconclusive` and keeps environment deployment gated. A failed standalone probe records `failed`. A healthy recheck restores `ready` without another preview or apply.
+
+These tests cover local recovery paths. Live DNS, AWS permissions and endpoint availability require deployment evidence for the specific target.
 
 ## Security responsibilities and release scope
 

@@ -202,9 +202,10 @@
       "domain": "index.example.test",
       "environment": "shared",
       "feature": "directory",
-      "owner": "go.attestra.aws"
+      "owner": "go.attestra.aws",
+      "purpose": "Serves the shared environment directory."
     },
-    "expected": "index.example.test SHARED | go.attestra.aws"
+    "expected": "Serves the shared environment directory."
   },
   {
     "id": "description-dev",
@@ -213,9 +214,10 @@
       "domain": "index.example.test",
       "environment": "dev",
       "feature": "directory",
-      "owner": ""
+      "owner": "",
+      "purpose": "Serves the development endpoint."
     },
-    "expected": "index.example.test DEV | directory"
+    "expected": "Serves the development endpoint."
   },
   {
     "id": "same-id",
@@ -846,5 +848,139 @@
       }
     },
     "expected": "ambiguous_source"
+  },
+  {
+    "id": "state-component-ownership",
+    "input": {
+      "op": "state",
+      "state": {
+        "deployment": {
+          "resources": [
+            {
+              "urn": "urn:pulumi:dev::example::pkg:index:Service::service",
+              "type": "pkg:index:Service",
+              "custom": false
+            },
+            {
+              "urn": "urn:pulumi:dev::example::pkg:index:Service$aws:lambda/function:Function::handler",
+              "type": "aws:lambda/function:Function",
+              "custom": true,
+              "parent": "urn:pulumi:dev::example::pkg:index:Service::service",
+              "id": "handler-123",
+              "outputs": {
+                "tags": {
+                  "ic:domain": "legacy.example.test",
+                  "ic:feature": "directory"
+                },
+                "tagsAll": {
+                  "ic:owner": "go.directory",
+                  "ic:environment": "dev",
+                  "ic:domain": "app.example.test"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "scope": {},
+      "metadata": {
+        "startedAt": "0001-01-01T00:00:00Z",
+        "finishedAt": "0001-01-01T00:00:00Z"
+      },
+      "cacheLoaded": false,
+      "artifacts": [
+        {
+          "key": "urn:pulumi:dev::example::pkg:index:Service$aws:lambda/function:Function::handler",
+          "name": "handler",
+          "priority": 30,
+          "type": "aws:lambda/function:Function",
+          "provider": "aws",
+          "providerId": "handler-123",
+          "parent": "urn:pulumi:dev::example::pkg:index:Service::service",
+          "owner": "go.directory",
+          "feature": "directory",
+          "ownershipDomain": "app.example.test",
+          "ownershipEnvironment": "dev",
+          "ownershipTagsRecorded": true,
+          "observation": {
+            "status": "recorded",
+            "source": "pulumi-state",
+            "observedAt": "2026-01-01T00:00:00Z"
+          }
+        },
+        {
+          "key": "urn:pulumi:dev::example::pkg:index:Service::service",
+          "name": "service",
+          "priority": 40,
+          "type": "pkg:index:Service",
+          "provider": "pkg",
+          "component": true,
+          "observation": {
+            "status": "recorded",
+            "source": "pulumi-state",
+            "observedAt": "2026-01-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "merge-external-change",
+    "input": {
+      "op": "merge",
+      "current": {
+        "scope": {
+          "environment": "dev",
+          "stack": "dev"
+        },
+        "artifacts": [
+          {
+            "key": "handler",
+            "provider": "aws",
+            "providerId": "handler-123",
+            "observation": {
+              "status": "present",
+              "source": "pulumi-refresh",
+              "observedAt": "2026-01-01T00:00:00Z",
+              "reason": "external_change"
+            }
+          }
+        ]
+      },
+      "cached": {
+        "scope": {
+          "environment": "dev",
+          "stack": "dev"
+        }
+      }
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "scope": {
+        "environment": "dev",
+        "stack": "dev"
+      },
+      "metadata": {
+        "startedAt": "0001-01-01T00:00:00Z",
+        "finishedAt": "0001-01-01T00:00:00Z"
+      },
+      "cacheLoaded": true,
+      "artifacts": [
+        {
+          "key": "handler",
+          "provider": "aws",
+          "providerId": "handler-123",
+          "observation": {
+            "status": "present",
+            "source": "pulumi-refresh",
+            "observedAt": "2026-01-01T00:00:00Z",
+            "reason": "external_change"
+          }
+        }
+      ]
+    }
   }
 ]

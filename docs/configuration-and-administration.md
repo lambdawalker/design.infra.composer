@@ -8,7 +8,7 @@ This document records the configuration rules agreed after the initial architect
 
 **Agreed priority:** most secure suitable approach, provider recommendation for the use case, then operating cost.
 
-**Recommended:** the detailed schema fields, diagnostics, and adapter lifecycle below implement those requirements. Exact API names and some rollout policies remain open. All snippets are pseudocode. The Python local prototype does not yet implement these rules.
+**Recommended:** the detailed schema fields, diagnostics, and adapter lifecycle below implement those requirements. Exact API names and some rollout policies remain open. The snippets are pseudocode. The [Go configuration module](https://github.com/lambdawalker/go.infra.composer/tree/1bee5b535d112c72e011339561740e4458077768/configuration) validates declarations and selects sources. Provisioning readers, authorizing edits and serving the panels described below are host responsibilities.
 
 ## 2. Property ownership and optional panels
 
@@ -275,7 +275,7 @@ Provider adapters should contain documented recommendation policies with source 
 
 Still open: final property/source schema and API names; precise scoring/comparison for eligible security arrangements; source-specific cache failure behavior; configuration rollout targeting across releases; adapter services and administrative UI implementation.
 
-The local prototype remains unchanged by this documentation update. Future implementation must test source binding gaps, secret handling, provider selection, revision conflicts, cache freshness, permissions, panel suppression and retained-release behavior.
+The [Go configuration tests](https://github.com/lambdawalker/go.infra.composer/blob/1bee5b535d112c72e011339561740e4458077768/configuration/configuration_test.go) exercise static binding coverage, source selection and confidentiality rules. An implementation of the hosted editor still needs integration coverage for revision conflicts, runtime cache freshness, authorization, panel suppression and retained releases.
 
 ## 13. Provider references
 

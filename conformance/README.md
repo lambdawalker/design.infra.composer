@@ -10,16 +10,16 @@ python3 conformance/check.py /path/to/your-adapter
 python3 conformance/check.py python3 /path/to/adapter.py
 ```
 
-Objects compare independent of key order. Arrays compare in order. Tests use synthetic identifiers, fixed clocks, in-memory state and mock prompts. Expected outputs were obtained from the Go reference at ad4cfd2. Passing these exercises is a starting interoperability check. Verify native SDK and teardown adapters separately with provider-specific mocks.
+Objects compare independent of key order. Arrays compare in order. Tests use synthetic identifiers, fixed clocks, in-memory state and mock prompts. The original vectors were recorded against Go revision `ad4cfd2`. The description cases now exercise the [current purpose-preserving formatter](https://github.com/lambdawalker/go.infra.composer/blob/1bee5b535d112c72e011339561740e4458077768/ownership/metadata.go). For the original ownership-in-description behavior at the v0.1.0 baseline, use the [archived vectors](https://github.com/lambdawalker/design.infra.composer/blob/f9b008279404d8d49222db18f032956ee3b60054/conformance/cases.json). Passing these exercises is a starting interoperability check. Verify native SDK and teardown adapters separately with provider-specific mocks.
 
 ## Operations
 
 - **plan** builds the named fixture and plans under the supplied environment, local account and local region. Return order, bindings and runtime_dependencies on success. On validation failure return deploymentStarted and the array of diagnostic codes.
 - **selectSource** validates the supplied configuration declaration. Return the selected source name for the single binding or the first validation diagnostic code.
-- **description** renders a mutable description for application app, deployment sample, the specified environment/domain/feature/owner, old purpose text and a 256-character limit.
+- **description** renders a mutable description for application app, deployment sample, the specified environment/domain/feature/owner, the input’s `purpose` string and a 256-code-point limit. Return the declared purpose verbatim.
 - **approve** invokes the approval policy with the given kind and a positive routine timeout in timed mode. Simulate accept, reject, parent cancel, input failure or expiry of the policy's own timer. Return approved, rejected or stopped. An adapter can inject a controlled clock.
 - **merge** normalizes and merges the supplied current and cached inventories, then writes a v1 report. Omitted input fields take their zero values. Use [the report schema](report-v1.schema.json) for the output and [the report protocol](../docs/artifact-reports.md) for evidence semantics.
-- **state** reads the supplied synthetic Pulumi export at 2026-01-01T00:00:00Z and writes the resulting report with empty scope and metadata. The fixture deliberately includes unsafe or unsupported fields to test their omission.
+- **state** reads the supplied synthetic Pulumi export at 2026-01-01T00:00:00Z and writes the resulting report with empty scope and metadata. The fixtures exercise configuration allowlisting, component retention, scoped ownership and precedence of provider output tags. The merge cases also check that verified external changes survive normalization.
 
 ## Planner fixture declarations
 

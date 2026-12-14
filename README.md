@@ -4,7 +4,15 @@ Compose independently maintained backend features through declared contracts, de
 
 **Implementing Composer in another language?** Start with the [portable implementation contract](docs/implementation-contract.md), then run the examples in the [conformance kit](conformance/README.md). The contract covers the planner, execution boundary, configuration, approvals, ownership, inventory and teardown. The [artifact report protocol](docs/artifact-reports.md) defines how independently produced reports can be exchanged.
 
-The [Go v0.1.0 reference library](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a) supplies the implementation baseline. Hosted configuration writers, release orchestration and client rollout policies belong to the broader product design.
+## Which revision to use
+
+| What you are checking | Implementation and evidence |
+|---|---|
+| Portable library baseline | **v0.1.0** designates the [Go root at `ac36fd3`](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a). Pin the commit to reproduce that baseline. Nested Go modules have their own revisions. |
+| Current ownership and reporting | The [Go core and native Pulumi adapter](https://github.com/lambdawalker/go.infra.composer/tree/1bee5b535d112c72e011339561740e4458077768) store ownership in tags, preserve resource purpose in descriptions and report recorded ownership separately from live presence. |
+| Wizard used by the test project | Its [tool manifest](https://github.com/lambdawalker/go.apexfission.aws.test-feature/blob/87bd92833c52aec42201458e94e9b5ee02c046b5/tools/deploy/go.mod) pins [`deploycli` at `fe6bd147`](https://github.com/lambdawalker/go.infra.composer/tree/fe6bd1475bc465f93dd1a336009b08fafabdd1aa/deploycli), the root at `0fe7e60b27a8` and the standard index at `a72e251fc91b`. Use the [wizard branch guide](https://github.com/lambdawalker/go.infra.composer/blob/feature/wizard-ownership-tags/deploycli/README.md) for named deployments and recovery. |
+
+Hosted configuration writers, release orchestration and client rollout policies are product design goals. The [roadmap](docs/roadmap.md#deployment-recovery-acceptance-cases) identifies the deployment recovery cases exercised by the wizard.
 
 ## Design record
 

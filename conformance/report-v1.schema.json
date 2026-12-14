@@ -29,6 +29,18 @@
       "items": {
         "$ref": "#/$defs/artifact"
       }
+    },
+    "issueLogs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      }
     }
   },
   "required": [
@@ -121,7 +133,8 @@
             "check_failed",
             "invalid_evidence",
             "not_found",
-            "identity_changed"
+            "identity_changed",
+            "external_change"
           ]
         }
       },
@@ -192,6 +205,45 @@
         },
         "configuration": {
           "$ref": "#/$defs/configuration"
+        },
+        "description": {
+          "type": "string"
+        },
+        "ownershipDomain": {
+          "type": "string"
+        },
+        "ownershipEnvironment": {
+          "type": "string"
+        },
+        "ownershipTagsRecorded": {
+          "type": "boolean"
+        },
+        "component": {
+          "type": "boolean"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "declaration": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "path",
+            "line"
+          ]
+        },
+        "logDestination": {
+          "type": "string"
         }
       },
       "required": [

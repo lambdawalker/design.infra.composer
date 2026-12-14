@@ -1,6 +1,6 @@
 # Implementing Infra Composer in another language
 
-This specification describes observable behavior at [Go reference library v0.1.0](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a). The [revision guide](../README.md#which-revision-to-use) identifies subsequent changes to ownership, reporting and the deployment host. Use idiomatic types, errors and asynchronous primitives in your language. Compare the resulting bindings, order, evidence and failure decisions. A byte-compatible serialization of an SDK's internal objects is unnecessary.
+This specification describes the [Go v0.1.0 release candidate at `96d18fe01e17`](https://github.com/lambdawalker/go.infra.composer/tree/96d18fe01e175284ab060ed145916128b608ba91). The [revision guide](../README.md#which-revision-to-use) identifies its Go modules and the independently pinned test-project wizard. Use idiomatic types, errors and asynchronous primitives in your language. Compare the resulting bindings, order, evidence and failure decisions. A byte-compatible serialization of an SDK's internal objects is unnecessary.
 
 | Layer | Responsibility | First acceptance check |
 |---|---|---|
@@ -74,7 +74,7 @@ Start port verification with the [conformance kit](../conformance/README.md). Fo
 
 ## Reproducing the Go evidence
 
-The following checks passed with Go 1.27.3 at the [v0.1.0 reference commit](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a). Run each command from the indicated module.
+The following checks passed with Go 1.27.3 at the [v0.1.0 candidate](https://github.com/lambdawalker/go.infra.composer/tree/96d18fe01e175284ab060ed145916128b608ba91). Run each command from the indicated module.
 
 | Module | Command | Evidence and scope |
 |---|---|---|
@@ -82,4 +82,4 @@ The following checks passed with Go 1.27.3 at the [v0.1.0 reference commit](http
 | Root | `go test ./approval` | Policy tests exercise explicit decisions, timed routine approvals, cancellation, and prompt errors. |
 | `adapters/pulumi` | `go test ./awslabels -run '^TestLabelsPreserveArgsOptionsAndInventory$'` | Pulumi mocks exercise ownership metadata and inventory registration at this revision. Verifying deployed tags requires a separate AWS read-back. |
 
-On December 14, 2026, all 26 [current conformance cases](../conformance/cases.json) passed against the [Go main revision](https://github.com/lambdawalker/go.infra.composer/tree/1bee5b535d112c72e011339561740e4458077768) and the [source revision of the test project’s wizard](https://github.com/lambdawalker/go.infra.composer/tree/fe6bd1475bc465f93dd1a336009b08fafabdd1aa). The cases exercise the planner, configuration selection, approval policy, resource descriptions, state reader and report merge. For host recovery evidence, see the [deployment tests](roadmap.md#deployment-recovery-acceptance-cases).
+All 26 [portable conformance cases](../conformance/cases.json) passed against the selected candidate. They exercise the planner, configuration selection, approval policy, resource descriptions, state reader and report merge. The [Go validation record](https://github.com/lambdawalker/go.infra.composer/blob/96d18fe01e175284ab060ed145916128b608ba91/docs/validation.md#v010-release-candidate) describes the combined module and browser checks. The [deployment recovery tests](roadmap.md#deployment-recovery-acceptance-cases) cover the host workflow.

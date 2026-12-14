@@ -10,7 +10,7 @@ python3 conformance/check.py /path/to/your-adapter
 python3 conformance/check.py python3 /path/to/adapter.py
 ```
 
-Objects compare independent of key order. Arrays compare in order. Tests use synthetic identifiers, fixed clocks, in-memory state and mock prompts. The original vectors were recorded against Go revision `ad4cfd2`. The description cases now exercise the [current purpose-preserving formatter](https://github.com/lambdawalker/go.infra.composer/blob/1bee5b535d112c72e011339561740e4458077768/ownership/metadata.go). For the original ownership-in-description behavior at the v0.1.0 baseline, use the [archived vectors](https://github.com/lambdawalker/design.infra.composer/blob/f9b008279404d8d49222db18f032956ee3b60054/conformance/cases.json). Passing these exercises is a starting interoperability check. Verify native SDK and teardown adapters separately with provider-specific mocks.
+Objects compare independent of key order. Arrays compare in order. Tests use synthetic identifiers, fixed clocks, in-memory state and mock prompts. The original vectors were recorded against Go revision `ad4cfd2`. The description cases now exercise the [current purpose-preserving formatter](https://github.com/lambdawalker/go.infra.composer/blob/96d18fe01e175284ab060ed145916128b608ba91/ownership/metadata.go). For the original ownership-in-description behavior at the earlier `ac36fd3` snapshot, use the [archived vectors](https://github.com/lambdawalker/design.infra.composer/blob/f9b008279404d8d49222db18f032956ee3b60054/conformance/cases.json). Passing these exercises is a starting interoperability check. Verify native SDK and teardown adapters separately with provider-specific mocks.
 
 ## Operations
 

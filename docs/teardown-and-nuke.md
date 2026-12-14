@@ -95,7 +95,7 @@ go run ./cmd/infra-nuke -config ./nuke.json -check
 go run ./cmd/infra-nuke -config ./nuke.json -fast-check
 ```
 
-The [deployment wizard’s project-wide teardown](https://github.com/lambdawalker/go.infra.composer/blob/fe6bd1475bc465f93dd1a336009b08fafabdd1aa/deploycli/cmd/infra-deploy/teardown.go) stops if an environment fails and reaches the shared index only after all environments succeed. The report-backed nuke coordinator below continues independent targets and separately gates recovery cleanup. Use the procedure for the tool you are running.
+The [deployment wizard’s project-wide teardown](https://github.com/lambdawalker/go.infra.composer/blob/96d18fe01e175284ab060ed145916128b608ba91/deploycli/cmd/infra-deploy/teardown.go) stops if an environment fails and reaches the shared index only after all environments succeed. The report-backed nuke coordinator below continues independent targets and separately gates recovery cleanup. Use the procedure for the tool you are running.
 
 The reusable Go entry points are `teardown.Engine.Nuke(ctx)` and `Engine.Check(ctx, fast)`. The driver supplies discovery, inventory, destruction, authoritative inspection and recovery removal; recovery also requires preflight support. An optional artifact cleaner handles residual resources after target destruction. Embedding callers provide authorization and coordination. See the [implementation guide](https://github.com/lambdawalker/go.infra.composer/blob/f95a74e819ca4e5ce151856a755dfd5c0f61581c/teardown/README.md).
 

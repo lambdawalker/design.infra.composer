@@ -4,7 +4,7 @@ Compose independently maintained backend features through declared contracts, de
 
 **Implementing Composer in another language?** Start with the [portable implementation contract](docs/implementation-contract.md), then run the examples in the [conformance kit](conformance/README.md). The contract covers the planner, execution boundary, configuration, approvals, ownership, inventory and teardown. The [artifact report protocol](docs/artifact-reports.md) defines how independently produced reports can be exchanged.
 
-The [Python prototype](https://github.com/lambdawalker/infra.composer.example) exercises local composition. The [Go v0.1.0 reference library](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a) supplies the implementation baseline. Hosted configuration writers, release orchestration and client rollout policies belong to the broader product design.
+The [Go v0.1.0 reference library](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a) supplies the implementation baseline. Hosted configuration writers, release orchestration and client rollout policies belong to the broader product design.
 
 ## Design record
 

@@ -1,6 +1,6 @@
 # Implementing Infra Composer in another language
 
-This specification describes observable behavior at [reference revision ad4cfd2](https://github.com/lambdawalker/go.infra.composer/tree/ad4cfd268616a1ef94b324fe88266f845294f57a). Use idiomatic types, errors and asynchronous primitives in your language. Compare the resulting bindings, order, evidence and failure decisions. A byte-compatible serialization of an SDK's internal objects is unnecessary.
+This specification describes observable behavior at [Go reference library v0.1.0](https://github.com/lambdawalker/go.infra.composer/tree/ac36fd3f954b6a499f99e5fe63288e2d10d8c87a). Use idiomatic types, errors and asynchronous primitives in your language. Compare the resulting bindings, order, evidence and failure decisions. A byte-compatible serialization of an SDK's internal objects is unnecessary.
 
 | Layer | Responsibility | First acceptance check |
 |---|---|---|

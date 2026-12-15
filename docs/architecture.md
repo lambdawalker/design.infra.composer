@@ -192,6 +192,16 @@ Recommended: expose deploy scopes for control plane, selected features, or the c
 
 Open: one application stack versus multiple coordinated stacks. Repository boundaries do not require stack boundaries. StackReference reads outputs; it does not deploy the source stack. Multi-stack deployment needs explicit orchestration.
 
+### Global report scope
+
+In the Go wizard, one deployment group consists of a named deployment’s shared index and its environments. Two deployments of the same repository can both have a `dev` environment. Each wizard shows only the group named in its report header.
+
+The wizard resolves the checkout’s selection or explicit `--project` choice and checks the deployment name, repository and Pulumi projects against the registry. It reads only that group’s records. Until a deployment is verified, the report contains no stacks and runs no endpoint checks.
+
+The stack list, **Needs attention**, automatic and manual probes, and HTML export share this scope. A saved report download must match the active deployment, the index or environment, and the recorded attempt. When the selection changes, the browser clears the previous rows and ignores outstanding responses for the old group.
+
+The Go tests cover [deployment selection and live checks](https://github.com/lambdawalker/go.infra.composer/blob/35a1323165668db42968dd50f352d02f6b6a658d/deploycli/cmd/infra-deploy/global_report_test.go) and [saved report downloads](https://github.com/lambdawalker/go.infra.composer/blob/35a1323165668db42968dd50f352d02f6b6a658d/deploycli/internal/wizardweb/global_report_test.go).
+
 ### Local web wizard ports
 
 The Go wizard reserves one loopback port per repository for each local user. It reads `Repository` from `deploy.json` and stores the lowercase `owner/repository` key in `~/.infra-composer/.ports/index.yaml`. All checkouts, named deployments and environments of that repository share the reservation. Other applications can still use an idle port.

@@ -192,6 +192,21 @@ Recommended: expose deploy scopes for control plane, selected features, or the c
 
 Open: one application stack versus multiple coordinated stacks. Repository boundaries do not require stack boundaries. StackReference reads outputs; it does not deploy the source stack. Multi-stack deployment needs explicit orchestration.
 
+### Local web wizard ports
+
+The Go wizard reserves one loopback port per repository for each local user. It reads `Repository` from `deploy.json` and stores the lowercase `owner/repository` key in `~/.infra-composer/.ports/index.yaml`. All checkouts, named deployments and environments of that repository share the reservation. Other applications can still use an idle port.
+
+| When | Wizard behavior |
+|---|---|
+| First default browser launch | Bind the first available, unreserved port on `127.0.0.1` in the configured range (18400–18999 by default). A file lock covers reading the registry, binding the socket and saving the assignment atomically. |
+| A later launch needs a port | Try the repository’s saved port first. Skip ports assigned to other repositories, even when their wizards are offline. If the range is exhausted, stop and report the conflict. |
+| The user repeats a default browser launch in the same checkout | Ask the running wizard to reopen its browser. Launching from another checkout or adding options such as `--no-open` starts a separate session. |
+| A new session finds the saved port busy | Warn the user, use a temporary port for this session and retry the saved port on the next launch. |
+
+Each new session gets a fresh private URL. The running instance records under `~/.infra-composer/_wizards/` contain no session token. Normal shutdown removes the instance record and preserves the port reservation.
+
+Use `--server --wizard-port N` for one session, `--server --reserve-port N` to save a new assignment after a successful bind, or `--release-port` to release an idle reservation. An explicit port must be in the range 1024–65535, available and free of other repositories’ reservations. See the [Go wizard guide](https://github.com/lambdawalker/go.infra.composer/blob/69a8950c84529a4455099416d9119fc41448f873/deploycli/README.md#browser-ports) and [port allocation tests](https://github.com/lambdawalker/go.infra.composer/blob/69a8950c84529a4455099416d9119fc41448f873/deploycli/cmd/infra-deploy/wizard_ports_test.go).
+
 ## 9. Encrypted deployment memory — agreed
 
 The deployment app remembers tokens, usernames/passwords where required, region, environment, domains, and other selections. Ask only for missing, changed, or expired information.

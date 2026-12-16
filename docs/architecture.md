@@ -192,6 +192,35 @@ Recommended: expose deploy scopes for control plane, selected features, or the c
 
 Open: one application stack versus multiple coordinated stacks. Repository boundaries do not require stack boundaries. StackReference reads outputs; it does not deploy the source stack. Multi-stack deployment needs explicit orchestration.
 
+### Primary environment and short hostnames
+
+In the Go wizard, a named deployment can give one environment an additional hostname. For example, a project that allows production can serve the same API at both `prod.<domain>` and `<domain>`. Clients using discovery keep the environment URL even if the base domain moves later.
+
+The deployment owns the choice. In **Actions → Configure domain and credentials**, select **Primary environment**. The default is **None**. The wizard previews both names and asks you to type the deployment name when changing or clearing the selection. It saves one optional `PrimaryEnvironment` in `~/.infra-composer/<deployment>/domain.json`. Saving changes the desired configuration. The environment stacks apply it on deployment.
+
+#### Hostname contract
+
+For named deployments with a shared index and `DeploymentDomain` enabled, the manifest can opt in with `"EnvironmentHostnames": true`. Assign a distinct base domain to each deployment using short hostnames. Otherwise two deployments with a `dev` environment would both claim `dev.<domain>`.
+
+| Stack | Pulumi `deploymentHostname` | Pulumi `deploymentPrimaryHostname` | Composed input `environmentDomain` |
+|---|---|---|---|
+| Shared index | `index-<deployment-slug>.<domain>` | Omitted | Inapplicable |
+| Environment with short hostnames disabled | `env-<environment>-<deployment-slug>.<domain>` | Omitted | Unavailable |
+| Ordinary environment with short hostnames | `<environment>.<domain>` | Empty string | `<environment>.<domain>` |
+| Primary environment with short hostnames | `<environment>.<domain>` | `<domain>` | `<domain>` |
+
+With short hostnames enabled, environment names cannot end in a hyphen. Selecting **None** leaves `deploymentPrimaryHostname` empty for every environment. The shared `deploymentDomain` input and the wizard’s `ic:domain` tag always use the configured base domain. The project must explicitly allow `prod` or `production` with `AllowProduction`. Selecting a primary leaves that policy in force.
+
+The consumer’s Pulumi program provisions DNS, TLS and a mapping to the same service for each hostname. It must release the previous base mapping when `deploymentPrimaryHostname` becomes empty. Publish the prefixed URL to discovery. The [email verification host](https://github.com/lambdawalker/go.apexfission.aws.email-verification/blob/6ae170a9295fc2dfa0ebd111e18e2946a00c0cd1/docs/design/deployment-wizard.md#android-demo-endpoint) maps both names to one API stage. Its [sender template](https://github.com/lambdawalker/go.apexfission.aws.email-verification/blob/6ae170a9295fc2dfa0ebd111e18e2946a00c0cd1/deploy.json) appends `environmentDomain` to a mailbox name such as `verify` and preserves an explicit full address.
+
+#### Moving the base domain
+
+1. Save the new selection and refresh each affected CI environment’s copy of the domain record. Review DNS, certificate and sender changes in the previews. Switching from the original naming scheme can replace existing hostnames and certificates.
+2. Redeploy the former primary first. Verify that it has released the base hostname and still serves its own hostname. When clearing the selection, stop here.
+3. Deploy the new primary. Check HTTPS on both names, the environment URL in discovery and any sender identity that needs verification. Allow for a gap in base-domain service between deployments.
+
+See the [wizard contract](https://github.com/lambdawalker/go.infra.composer/blob/d0df070ff76bee612105d64399f50b25fd34624a/deploycli/README.md#primary-environment-and-short-hostnames), [hostname tests](https://github.com/lambdawalker/go.infra.composer/blob/d0df070ff76bee612105d64399f50b25fd34624a/deploycli/cmd/infra-deploy/deployment_domain_test.go) and [Pulumi tests for Cloudflare and Route 53](https://github.com/lambdawalker/go.apexfission.aws.email-verification/blob/6ae170a9295fc2dfa0ebd111e18e2946a00c0cd1/infrastructure/internal/teststack/mobile_test.go).
+
 ### Global report scope
 
 In the Go wizard, one deployment group consists of a named deployment’s shared index and its environments. Two deployments of the same repository can both have a `dev` environment. Each wizard shows only the group named in its report header.

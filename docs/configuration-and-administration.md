@@ -47,7 +47,42 @@ Category and risk are independent metadata. Application settings can be security
 
 Properties should declare `category` (application/artifact), sensitivity, risk/impact, editable/read-only status and required permission. Default artifact controls are curated; do not expose arbitrary AWS fields or raw environment editing. The framework must reject unknown classifications where category is required and prevent callers from changing a property's category/permission to bypass authorization.
 
+### Deployment wizard option visibility — agreed
+
+Every user-facing deployment option must have a visible representation in the
+operator interface. This includes capabilities selected by a project manifest,
+saved configuration, CLI flags, and environment variables. Show the effective
+value, where it came from, and the target or operation it affects. Keep
+advanced options discoverable in their own labeled section.
+
+Use a checkbox for an operator-controlled Boolean setting. When a file or
+cloud target fixes the value, show it read-only and name the source. When a
+feature is off, unavailable, or gated by a prerequisite, keep its parent
+control or action visible in the relevant workspace and explain what enables it.
+Reveal dependent fields when applicable. For launch-time options that require
+a new session, show the current value and the launch control that changes it.
+
+Show a control in Settings for configuration, an action in its relevant
+workflow, and a policy indicator in the preview or approval summary when that
+policy changes the work under review. Display the effective option before it
+influences a decision. Permission checks, validation, and approval are
+enforced by the deployment host. Password and token controls show configuration
+status and accept replacements through the vault workflow.
+
+| Configuration change | Visible result |
+| --- | --- |
+| Optional domain off or on | **Domain** remains visible in the index and environment Settings, with **Enable custom domain** unchecked or checked. |
+| Manifest requires a custom domain | The setting is checked and read-only, with the project requirement shown. |
+| Manifest enables short hostnames or production | The relevant Settings or target picker shows the effective policy and the choices that policy permits. |
+| An action requires a ready shared index | The action remains discoverable in the environment's workspace, with the index prerequisite shown while it is unavailable. |
+
+Changes to an option include verification of the enabled and disabled states,
+the effective value at the selected scope, and enforcement of its existing
+validation and approval rules. The [Go wizard guide](https://github.com/lambdawalker/go.infra.composer/blob/main/deploycli/README.md)
+tracks the implementation and the visibility audit.
+
 ## 3. Separate declarations, consumers, and bindings
+
 
 | Part | Declared by | Contains |
 |---|---|---|

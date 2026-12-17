@@ -192,11 +192,26 @@ Recommended: expose deploy scopes for control plane, selected features, or the c
 
 Open: one application stack versus multiple coordinated stacks. Repository boundaries do not require stack boundaries. StackReference reads outputs; it does not deploy the source stack. Multi-stack deployment needs explicit orchestration.
 
+### Deployment domain settings
+
+The shared index and every environment have a **Domain** section in Settings.
+**Edit domain settings** opens the deployment-wide **Enable custom domain**
+checkbox and the DNS settings. An optional Composer domain starts off. In
+that state the standard index uses its generated HTTPS endpoint. A manifest that sets `DeploymentDomain`
+shows the checkbox checked and read-only because the project requires a domain.
+When enabled, the section shows the shared base domain and the selected stack's
+derived hostname.
+
+Saving updates the desired deployment domain. Preview shows the DNS and TLS
+changes for each stack and apply reconciles them. The broader interface rule
+also covers options selected from manifests and other configuration sources.
+See [deployment wizard option visibility](configuration-and-administration.md#deployment-wizard-option-visibility--agreed).
+
 ### Primary environment and short hostnames
 
 In the Go wizard, a named deployment can give one environment an additional hostname. For example, a project that allows production can serve the same API at both `prod.<domain>` and `<domain>`. Clients using discovery keep the environment URL even if the base domain moves later.
 
-The deployment owns the choice. In **Actions → Configure domain and credentials**, select **Primary environment**. The default is **None**. The wizard previews both names and asks you to type the deployment name when changing or clearing the selection. It saves one optional `PrimaryEnvironment` in `~/.infra-composer/<deployment>/domain.json`. Saving changes the desired configuration. The environment stacks apply it on deployment.
+The deployment owns the choice. In **Settings → Domain → Edit domain settings**, select **Primary environment**. The default is **None**. The wizard previews both names and asks you to type the deployment name when changing or clearing the selection. It saves one optional `PrimaryEnvironment` in `~/.infra-composer/<deployment>/domain.json`. Saving changes the desired configuration. The environment stacks apply it on deployment.
 
 #### Hostname contract
 

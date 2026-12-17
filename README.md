@@ -20,7 +20,7 @@ Hosted configuration writers, release orchestration and client rollout policies 
 ## Design record
 
 - [Architecture](docs/architecture.md): feature composition, declarations, dependency validation, standalone providers, environments, credential memory, and control plane.
-- [Configuration and administration](docs/configuration-and-administration.md): property contracts, optional standalone panels, source selection, secure readers, and managed-resource updates.
+- Property contracts, wizard option visibility, standalone panels, and secure updates. [Configuration and administration](docs/configuration-and-administration.md)
 - [Releases and clients](docs/releases-and-clients.md): concurrent releases, compatibility, routing, client lockdown, and scheduled retirement.
 - [Teardown and nuke](docs/teardown-and-nuke.md): all-environment destruction, shared admin/index ordering, persistent reporting, recovery-state/key safeguards, and full/remaining-only checks.
 - [Attestra artifact inventory and configuration plan](docs/examples/attestra-configuration-plan.md): source-reviewed application of the configuration rules to Go/AWS authentication, storage, identity, messaging, and operations.
